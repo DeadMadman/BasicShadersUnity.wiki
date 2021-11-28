@@ -40,7 +40,7 @@ struct SurfaceOutputStandardSpecular
 };
 ```
 ## Vertex/Fragment Structures
-### AppData
+AppData
 ```
 struct appdata_full {
     float4 vertex : POSITION;       //vertex xyz position
