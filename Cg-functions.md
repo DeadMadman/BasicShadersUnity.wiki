@@ -1,5 +1,49 @@
 # CG Function List
 
+## Misc
+
+`clamp( x , a , b )`
+x clamped to the range [a,b]: a if x<a, b if x>b else returns x.
+
+`saturate( x )`
+Clamps x to [0, 1].
+
+`step( a , x )`
+0 if x<a, 1 if x>=a
+
+`smoothstep( min , max , x )`
+For values of x between min and max , returns a smoothly varying value that ranges from 0 at x==min to 1 at x==max. x is clamped to the range [min,max] and then returns 2*((x-min)/(max-min))3+3*((x-min)/(max-min))2
+
+`sign( x )`
+Sign of x (returns -1, 0 or +1)
+
+`frac( x )`
+Fractional part of x.
+
+`fmod( x , y )`
+Remainder of x/y (with the same sign as x). If y==0, result is undefined.
+
+`max( a , b )`
+Maximum of a and b .
+
+`min( a , b )`
+Minimum of a and b .
+
+`frexp( x , out exp )`
+Splits x into normalized fraction in the interval [, 1), which is returned, and a power of 2, which is stored in exp . If x==0, both parts of the result are 0.
+
+`modf( x , out ip )`
+Splits x into int and frac parts (each with the same sign as x). Stores the int part in ip and returns the fractional part.
+
+`round( x )`
+Closest integer to x.
+
+`ceil( x )`
+Smallest integer not less than x.
+
+`floor( x )`
+Largest integer not greater than x.
+
 ## Algorithmic functions
 
 `abs( x )`
@@ -37,6 +81,9 @@ Noise function. The returned value is between 0 and 1, and is always the same fo
 
 ## Trigonometric functions
 
+`degrees( x )`
+convert radians to degrees.
+
 `radians( x )`
 Converts degrees to radians.
 
@@ -72,17 +119,6 @@ Arctan of x in range [-pi/2, pi/2].
 `atan2( y , x )`
 Arctan y/x in range [-pi,pi].
 
-## Calculus
-
-`ddx( a )`
-Partial derivative of a with respect to screen-space x coordinate
-
-`ddy( a )`
-Partial derivative of a with respect to screen-space y coordinate
-
-`determinant( x )`
-Determinant of matrix x.
-
 ## Linear algebra
 
 `normalize( v )`
@@ -112,49 +148,34 @@ Computes refraction of I in a plane with surface normal N and refractive index e
 `faceforward( N, I, Ng )`
 N if dot( Ng , I ) < 0 otherwise (-N).
 
-## Aritmetics
+## Matrices
 
-`fmod( x , y )`
-Remainder of x/y (with the same sign as x). If y==0, result is undefined.
+`transpose( M )`
+transpose of matrix M
 
-`frac( x )`
-Fractional part of x.
+`determinant( x )`
+Determinant of matrix x.
 
-`frexp( x , out exp )`
-Splits x into normalized fraction in the interval [, 1), which is returned, and a power of 2, which is stored in exp . If x==0, both parts of the result are 0.
+`mul( M , N )`
+Matrix product of matrix M and matrix N: If M has size AxB, and N has size BxC, returns an AxC.
 
-`modf( x , out ip )`
-Splits x into int and frac parts (each with the same sign as x). Stores the int part in ip and returns the fractional part.
+`mul( M , v )`
+Product of matrix M and column vector v: If M has size AxB, and v is Bx1, returns an Ax1.
 
-`round( x )`
-Closest integer to x.
+`mul( v , M )`
+Product of row vector v and matrix M: If v is a 1xA and M is AxB, returns a 1xB.
 
-`ceil( x )`
-Smallest integer not less than x.
+`lit( NdotL , NdotH , m )`
+Computes lighting coefficients (m is the shininess).
+Returns: float4: .x=ambient (always 1), .y=diffuse (0 if N.L < 0), .z=specular (0 if N.L<0 or N.H<0); .w==1.0.
 
-`floor( x )`
-Largest integer not greater than x.
+## Calculus
 
-`max( a , b )`
-Maximum of a and b .
+`ddx( a )`
+Partial derivative of a with respect to screen-space x coordinate
 
-`min( a , b )`
-Minimum of a and b .
-
-`sign( x )`
-Sign of x (returns -1, 0 or +1)
-
-`clamp( x , a , b )`
-x clamped to the range [a,b]: a if x<a, b if x>b else returns x.
-
-`saturate( x )`
-Clamps x to [0, 1].
-
-`step( a , x )`
-0 if x<a, 1 if x>=a
-
-`smoothstep( min , max , x )`
-For values of x between min and max , returns a smoothly varying value that ranges from 0 at x==min to 1 at x==max. x is clamped to the range [min,max] and then returns 2*((x-min)/(max-min))3+3*((x-min)/(max-min))2
+`ddy( a )`
+Partial derivative of a with respect to screen-space y coordinate
 
 ## Logic
 
@@ -172,25 +193,6 @@ Returns true if x is infinite.
 
 `isnan( x )`
 Returns true if x is NaN.
-
-## Matrices
-
-`transpose( M )`
-transpose of matrix M
-
-`mul( M , N )`
-Matrix product of matrix M and matrix N: If M has size AxB, and N has size BxC, returns an AxC.
-
-`mul( M , v )`
-Product of matrix M and column vector v: If M has size AxB, and v is Bx1, returns an Ax1.
-
-`mul( v , M )`
-Product of row vector v and matrix M: If v is a 1xA and M is AxB, returns a 1xB.
-
-`lit( NdotL , NdotH , m )`
-Computes lighting coefficients (m is the shininess).
-Returns: float4: .x=ambient (always 1), .y=diffuse (0 if N.L < 0), .z=specular (0 if N.L<0 or N.H<0); .w==1.0.
-
 
 `debug(float4 x)`
 If compiler DEBUG option is enabled, causes shader to halt with x copied to the COLOR output - otherwise it does nothing.
