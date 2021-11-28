@@ -1,73 +1,94 @@
-Appendix A - CG Function List
+# CG Function List
 
-**abs( x )**
-Absolute value of x .
+## Algorithmic functions
 
-**acos( x )**
-Arccos of x in range [0, pi], x in [-1, 1].
+`abs( x )`
+Absolute value of x.
 
-**all( x )**
-true if all components of x != 0 - false otherwise.
-
-**any( x )**
-true if any component of x != 0 - false otherwise.
-
-**asin( x )**
-Arcsin of x in range [-pi/2,pi/2]; x in [-1, 1].
-
-**atan( x )**
-Arctan of x in range [-pi/2, pi/2].
-
-**atan2( y , x )**
-Arctan y/x in range [-pi,pi].
-
-**ceil( x )**
-Smallest integer not less than x .
-
-**clamp( x , a , b )**
-x clamped to the range [a,b]: a if x<a, b if x>b else returns x.
-
-**cos( x )**
-Cos of x.
-
-**cosh( x )**
-Hyperbolic cos of x .
-
-**cross( A , B )**
-Cross product of vectors A and B (A and B must be three-component).
-
-**ddx( a )**
-Partial derivative of a with respect to screen-space x coordinate
-
-**ddy( a )**
-Partial derivative of a with respect to screen-space y coordinate
-
-**debug(float4 x)**
-If compiler DEBUG option is enabled, causes shader to halt with x copied to the COLOR output - otherwise it does nothing.
-
-**degrees( x )**
-convert radians to degrees.
-
-**determinant( x )**
-Determinant of matrix x.
-
-**distance( p1 , p2 )**
-Pythagorean distance between p1 and p2.
-
-**dot( A, B )**
-Dot product of A and B.
-
-**exp( x )**
+`exp( x )`
 Exponential func: ex.
 
-**exp2( x )**
+`exp2( x )`
 Exponential function 2x.
 
-**faceforward( N, I, Ng )**
+sqrt( x )
+Square root of x (x>0)
+
+
+
+## Trigonometric functions
+
+
+
+`cos( x )`
+Cos of x.
+
+`acos( x )`
+Arccos of x in range [0, pi], x in [-1, 1].
+
+`cosh( x )`
+Hyperbolic cos of x.
+
+`asin( x )`
+Arcsin of x in range [-pi/2,pi/2]; x in [-1, 1].
+tan( x )
+Tan of x.
+
+`tanh( x )`
+Hyperbolic tan of x.
+
+`atan( x )`
+Arctan of x in range [-pi/2, pi/2].
+
+`atan2( y , x )`
+Arctan y/x in range [-pi,pi].
+
+## Comparison
+
+`all( x )`
+true if all components of x != 0 - false otherwise.
+
+`any( x )`
+true if any component of x != 0 - false otherwise.
+
+`ceil( x )`
+Smallest integer not less than x.
+
+`floor( x )`
+Largest integer not greater than x.
+
+`clamp( x , a , b )`
+x clamped to the range [a,b]: a if x<a, b if x>b else returns x.
+
+## Calculus
+
+`ddx( a )`
+Partial derivative of a with respect to screen-space x coordinate
+
+`ddy( a )`
+Partial derivative of a with respect to screen-space y coordinate
+
+
+
+`determinant( x )`
+Determinant of matrix x.
+
+## Linear algebra
+
+`distance( p1 , p2 )`
+Pythagorean distance between p1 and p2.
+
+`dot( A, B )`
+Dot product of A and B.
+
+`cross( A , B )`
+Cross product of vectors A and B (A and B must be three-component).
+
+
+`faceforward( N, I, Ng )`
 N if dot( Ng , I ) < 0 otherwise (-N).
 
-**floor( x )**
-Largest integer not greater than x.
+
 
 fmod( x , y )
 Remainder of x/y (with the same sign as x). If y==0, result is undefined.
@@ -172,14 +193,10 @@ For values of x between min and max , returns a smoothly varying value that rang
 step( a , x )
 0 if x<a, 1 if x>=a
 
-sqrt( x )
-Square root of x (x>0)
 
-tan( x )
-Tan of x.
+**debug(float4 x)**
+If compiler DEBUG option is enabled, causes shader to halt with x copied to the COLOR output - otherwise it does nothing.
 
-tanh( x )
-Hyperbolic tan of x.
 
 tex1D(sampler1D tex , float s )
 1D nonprojective texture lookup
