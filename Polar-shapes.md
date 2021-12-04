@@ -7,7 +7,7 @@ Fragment:
 ```HLSL
 float r = UNITY_TWO_PI;
 float a = atan2(i.uv.x , i.uv.y);
-float t = ShapeFunction();
+float t = ShapeFunction(a);
 
 //outputing colored shape                
 float3 col = 1 - smoothstep(t, t, r);
@@ -16,11 +16,11 @@ return fixed4(col, 1);
 ```
 # Shape functions
 ```HLSL
-y = cos(a * 3.0);
-y = abs(cos(a * 3.0));
-y = abs(cos(a * 2.5)) * 0.5 + 0.3;
-y = abs(cos(a * 12.) * sin(a * 3.0)) * 0.8 + 0.1;
-y = smoothstep(-0.5, 1.0, cos(a * 10.0)) * 0.2 + 0.5;
+y = cos(x * 3.0);
+y = abs(cos(x * 3.0));
+y = abs(cos(x * 2.5)) * 0.5 + 0.3;
+y = abs(cos(x * 12.) * sin(x * 3.0)) * 0.8 + 0.1;
+y = smoothstep(-0.5, 1.0, cos(x * 10.0)) * 0.2 + 0.5;
 ```
 
 # Polygon functions
