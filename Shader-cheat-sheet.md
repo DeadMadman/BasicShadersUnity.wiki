@@ -1,5 +1,4 @@
-# Shader Cheat Sheet
-## Lambert and BlinnPhong
+# Lambert and BlinnPhong
 
 ```
 struct SurfaceOutput
@@ -13,7 +12,7 @@ struct SurfaceOutput
 };
 ```
 
-## Standard
+# Standard
 ```
 struct SurfaceOutputStandard
 {
@@ -26,7 +25,7 @@ struct SurfaceOutputStandard
     fixed Alpha;        // alpha for transparencies
 };
 ```
-## Standard Specular
+# Standard Specular
 ```
 struct SurfaceOutputStandardSpecular
 {
@@ -39,7 +38,7 @@ struct SurfaceOutputStandardSpecular
     fixed Alpha;        // alpha for transparencies
 };
 ```
-## Vertex/Fragment Structures
+# Vertex/Fragment Structures
 AppData
 ```
 struct appdata_full {
@@ -63,7 +62,7 @@ struct v2f
     float4 spec : COLOR1;           //Specular vertex colour.
 }
 ```
-## Multipass Shader Format
+# Multipass Shader Format
 ```
 Shader "MultipassShader"
 {
