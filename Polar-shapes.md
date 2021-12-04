@@ -7,8 +7,6 @@ Fragment:
 ```HLSL
 float r = UNITY_TWO_PI;
 float a = atan2(i.uv.x , i.uv.y);
-
-//function that draws the shape
 float t = ShapeFunction();
 
 //outputing colored shape                
