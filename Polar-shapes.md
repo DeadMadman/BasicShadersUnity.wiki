@@ -13,7 +13,6 @@ float t = ShapeFunction();
 
 //outputing colored shape                
 float3 col = 1 - smoothstep(t, t, r);
-
 col = lerp(ColorA, ColorB, col);
 return fixed4(col, 1);
 ```
