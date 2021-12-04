@@ -1,6 +1,4 @@
-# CG Function List
-
-## Misc
+# Misc
 
 `clamp( x , a , b )`
 x clamped to the range [a,b]: a if x<a, b if x>b else returns x.
@@ -44,7 +42,7 @@ Smallest integer not less than x.
 `floor( x )`
 Largest integer not greater than x.
 
-## Algorithmic functions
+# Algorithmic functions
 
 `abs( x )`
 Absolute value of x.
@@ -79,7 +77,7 @@ Log Base 10 (x>0).
 `noise( x )`
 Noise function. The returned value is between 0 and 1, and is always the same for a given input value.
 
-## Trigonometric functions
+# Trigonometric functions
 
 `degrees( x )`
 convert radians to degrees.
@@ -148,7 +146,7 @@ Computes refraction of I in a plane with surface normal N and refractive index e
 `faceforward( N, I, Ng )`
 N if dot( Ng , I ) < 0 otherwise (-N).
 
-## Matrices
+# Matrices
 
 `transpose( M )`
 transpose of matrix M
@@ -169,7 +167,7 @@ Product of row vector v and matrix M: If v is a 1xA and M is AxB, returns a 1xB.
 Computes lighting coefficients (m is the shininess).
 Returns: float4: .x=ambient (always 1), .y=diffuse (0 if N.L < 0), .z=specular (0 if N.L<0 or N.H<0); .w==1.0.
 
-## Calculus
+# Calculus
 
 `ddx( a )`
 Partial derivative of a with respect to screen-space x coordinate
@@ -197,7 +195,7 @@ Returns true if x is NaN.
 `debug(float4 x)`
 If compiler DEBUG option is enabled, causes shader to halt with x copied to the COLOR output - otherwise it does nothing.
 
-## Textures
+# Textures
 
 tex1D(sampler1D tex , float s )
 1D nonprojective texture lookup
@@ -271,7 +269,7 @@ Cubemap nonprojective texture lookup with derivatives
 texCUBEproj(samplerCUBE tex , float4 sq )
 Cube map projective texture lookup (ignores q)
 
-## Notes
+# Notes
 
 s indicates a one-, two-, or three-component texture coordinate.
 z indicates a depth comparison value for shadow map lookups.
