@@ -117,7 +117,7 @@ Arctan of x in range [-pi/2, pi/2].
 `atan2( y , x )`
 Arctan y/x in range [-pi,pi].
 
-## Linear algebra
+# Linear algebra
 
 `normalize( v )`
 Normalize v.
@@ -175,7 +175,7 @@ Partial derivative of a with respect to screen-space x coordinate
 `ddy( a )`
 Partial derivative of a with respect to screen-space y coordinate
 
-## Logic
+# Logic
 
 `all( x )`
 true if all components of x != 0 - false otherwise.
