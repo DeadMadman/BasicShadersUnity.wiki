@@ -13,6 +13,9 @@ float t = cos(floor(0.5f + a / r) * r - a) * length(i.uv);
 
 //outputing colored shape                
 float3 col = 1 - smoothstep(0.4, 0.4, t);
+//output colored shape that is made out of two or more shapes
+//float3 col = 1 - smoothstep(0.4, 0.4, t * y);
+
 col = lerp(ColorA, ColorB, col);
 return fixed4(col, 1);
 ```
