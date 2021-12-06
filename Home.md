@@ -1,1 +1,1 @@
-Welcome to the BasicShaders wiki!
+Bunch of cheat sheets from various resources
