@@ -1,3 +1,36 @@
+# Transparency
+
+Set up
+```HLSL
+Tags 
+{
+"RenderType" = "Transparent" 
+"Queue" = "Transparent"
+"IgnoreProjector" = "True"
+}
+
+//Not render back
+Cull Back
+//Or with pass
+Pass {
+ZWrite On
+ColorMask 0
+}
+
+//Add to pragma
+#pragma surface surf Standard alpha:fade
+```
+
+Render queue
+```HLSL
+Background	This render queue is rendered before any others.		1000
+Geometry	Opaque geometry uses this queue.				2000
+AlphaTest	Alpha tested geometry uses this queue.				2450
+GeometryLast	Last render queue that is considered "opaque".			?
+Transparent	Rendered after Geometry and AlphaTest, in back-to-front order.	3000
+Overlay		Tmeant for overlay effects.					4000
+```
+
 # Blend types
 
 Equation
