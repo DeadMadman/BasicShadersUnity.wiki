@@ -1,9 +1,12 @@
 ## Diffuse
 
+
+# Light Models
+
 ## Lambert
 
 ```HLSL
-//Dot product of light direction and surface normal
+//Dot product of light direction and surface normal I = N * L
 half NdotL = dot(o.Normal, lightDir);
 
 //Return the color
@@ -44,15 +47,17 @@ SpecPower ("SpecPower", Range(0, 30)) = 1
 Function:
 
 ```HLSL
-//Reflection
+//Diffuse I = N * L
 half NdotL = dot(o.Normal, lightDir);
+
+//Reflection R = 2N * (N * L) - L
 float3 reflection = normalize(2.0 * o.Normal * NdotL - lightDir);
 
-//Specular
+//Specular S = (R*V)^p
 float spec = pow(max(0, dot(reflection, viewDir)), SpecPower);
 float3 finalSpec = SpecColor.rgb * spec;
 
-//Return color
+//Return color I = N * L + (R * V)^p
 half4 color;
 color.rgb = o.Albedo * _LightColor0.rgb * max(0, NdotL) * atten + _LightColor0.rgb * finalSpec;
 color.a = o.Alpha;
@@ -61,4 +66,22 @@ return color;
 
 ## Blinn-Phong
 
-## Anisotropic
+Same properties as Phong
+
+```HLSL
+//Diffuse max
+half NdotL = max(0, dot(o.Normal, lightDir));
+
+//Half vector H * (V + L) / (V + L)
+float3 halfVector = normalize(lightDir + viewDir);
+
+//Specular S = (N * H)^p
+float NdotH = max(0, dot(o.Normal, halfVector));
+float spec = pow(NdotH, SpecPower) * SpecColor;
+
+//Return color I = N * L + (N * H)^p
+half4 color;
+color.rgb = o.Albedo * _LightColor0.rgb * NdotL + (_LightColor0.rgb * SpecColor * spec) * atten;
+color.a = o.Alpha;
+return color;
+```
