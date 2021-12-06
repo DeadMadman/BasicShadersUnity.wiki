@@ -29,6 +29,10 @@ Blend OneMinusDstColor One // Soft additive
 Blend DstColor Zero // Multiplicative
 Blend DstColor SrcColor // 2x multiplicative
 ```
+Not so common blend types
+```HLSL
+Blend OneMinusSrcColor OneMinusSrcColor //Negative (I think)
+```
 
 # Time values
 
