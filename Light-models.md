@@ -1,8 +1,3 @@
-## Diffuse
-
-
-# Light Models
-
 ## Lambert
 
 ```HLSL
