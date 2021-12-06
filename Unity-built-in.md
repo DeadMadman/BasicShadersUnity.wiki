@@ -4,17 +4,17 @@ Set up
 ```HLSL
 Tags 
 {
-"RenderType" = "Transparent" 
-"Queue" = "Transparent"
-"IgnoreProjector" = "True"
+    "RenderType" = "Transparent" 
+    "Queue" = "Transparent"
+    "IgnoreProjector" = "True"
 }
 
 //Not render back
 Cull Back
 //Or with pass
 Pass {
-ZWrite On
-ColorMask 0
+    ZWrite On
+    ColorMask 0
 }
 
 //Add to pragma
