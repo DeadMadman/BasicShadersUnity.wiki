@@ -10,9 +10,8 @@ Tags
 }
 
 //Not render back
-Cull Back
-//Or with pass
-Pass {
+Pass 
+{
     ZWrite On
     ColorMask 0
 }
