@@ -66,6 +66,16 @@ Not so common blend types
 Blend OneMinusSrcColor OneMinusSrcColor //Negative (I think)
 ```
 
+# Extrusion
+
+Will have issues with vertices that are hard-edged and make them separate
+
+Scaling would be a cheaper option
+
+```HLSL
+v.vertex.xyz += v.normal * Balloon;
+```
+
 # Time values
 
 `_Time`	float4 Time since level load (t/20, t, t*2, t*3), use to animate things inside the shaders.
