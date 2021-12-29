@@ -1,6 +1,95 @@
-# Lambert and BlinnPhong
+# Shader formats
 
+## Surface + Vertex
+```HLSL
+Shader "SrufaceVertex"
+{
+    Properties { }
+    SubShader
+    {
+        Tags { "RenderType"="Opaque" }
+        LOD 200
+
+        CGPROGRAM
+        #pragma surface surf Lambert vertex:vert nolightmap
+
+        struct Input { };
+
+        void vert(inout appdata_full v) { }
+
+        void surf (Input IN, inout SurfaceOutput o)
+        { }
+        ENDCG
+    }
+    FallBack "Diffuse"
+}
 ```
+
+## Multipass Shader Format
+```HLSL
+Shader "MultipassShader"
+{
+    Properties { }
+    SubShader  
+    {                            
+        //FIRST PASS - SURFACE SHADER DOES NOT REQUIRE PASS BLOCK
+        Tags { "Queue" = "Geometry+1" }
+ 
+        CGPROGRAM
+        #pragma surface surf BlinnPhong 
+
+        struct Input { };
+       
+        void surf (Input IN, inout SurfaceOutput o) { }
+        ENDCG
+ 
+        //SECOND PASS - ANOTHER SURFACE SHADER, NO PASS BLOCK REQUIRED
+        ZWrite Off      
+        Blend DstColor Zero
+        CGPROGRAM
+        
+        #pragma surface surf BlinnPhong
+        struct Input { };
+     
+        void surf (Input IN, inout SurfaceOutput o) { }
+        ENDCG  
+ 
+        //THIRD PASS -  VERT/FRAG NEEDS TO BE ENCLOSED IN PASS
+        Pass
+        {
+            Tags { "LightMode" = "Always" }
+            ZWrite Off
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+
+            struct v2f { };
+            v2f vert (appdata_full v) { }
+                        
+            half4 frag( v2f i ) : COLOR { }
+            ENDCG          
+        }
+       
+        //FOURTH PASS - SIMPLE SHADER LAB FUNCTIONS
+        Pass
+        {          
+            Tags { "LightMode" = "Always" }
+            ZWrite Off
+            SetTexture [_MainTex]
+            {
+                 combine constant* texture
+            }
+        } 
+    }
+    Fallback "Diffuse
+}
+```
+
+# Properties
+
+##  Lambert and BlinnPhong
+
+```HLSL
 struct SurfaceOutput
 {
     fixed3 Albedo;  // diffuse color
@@ -12,8 +101,8 @@ struct SurfaceOutput
 };
 ```
 
-# Standard
-```
+## Standard
+```HLSL
 struct SurfaceOutputStandard
 {
     fixed3 Albedo;      // base (diffuse or specular) color
@@ -25,8 +114,8 @@ struct SurfaceOutputStandard
     fixed Alpha;        // alpha for transparencies
 };
 ```
-# Standard Specular
-```
+## Standard Specular
+```HLSL
 struct SurfaceOutputStandardSpecular
 {
     fixed3 Albedo;      // diffuse color
@@ -38,9 +127,9 @@ struct SurfaceOutputStandardSpecular
     fixed Alpha;        // alpha for transparencies
 };
 ```
-# Vertex/Fragment Structures
+## Vertex/Fragment Structures
 AppData
-```
+```HLSL
 struct appdata_full {
     float4 vertex : POSITION;       //vertex xyz position
     float4 tangent : TANGENT; 
@@ -60,87 +149,5 @@ struct v2f
     float4 tangent : TANGENT;       //A vector that runs at right angles to a normal.
     float4 diff : COLOR0;           //Diffuse vertex colour.
     float4 spec : COLOR1;           //Specular vertex colour.
-}
-```
-# Multipass Shader Format
-```
-Shader "MultipassShader"
-{
-    Properties    //PROPERTIES BLOCK
-    {
-        _Color ("Main Color", Color) = (1,1,1,1)
-        _MainTex ("Base (RGB)", 2D) = "white" {}
-    }
-   
-    SubShader    //ENCLOSING SHADER BLOCK
-    {                            
-        //FIRST PASS - SURFACE SHADER DOES NOT REQUIRE PASS BLOCK
-        Tags { "Queue" = "Geometry+1" }
- 
-        CGPROGRAM
-        #pragma surface surf BlinnPhong 
-       
-        float4 _Color;
-        struct Input
-        {
-        };
-       
-        void surf (Input IN, inout SurfaceOutput o)
-        {
-        }
-        ENDCG
- 
-        //SECOND PASS - ANOTHER SURFACE SHADER, NO PASS BLOCK REQUIRED
-        ZWrite Off      
-        Blend DstColor Zero
-        CGPROGRAM
-        #pragma surface surf BlinnPhong
-        float4 _Color;
-        struct Input
-        {
-        };
-     
-        void surf (Input IN, inout SurfaceOutput o)
-        {
-        }
-        ENDCG  
- 
-        //THIRD PASS -  VERT/FRAG NEEDS TO BE ENCLOSED IN PASS
-        Pass
-        {
-            Tags { "LightMode" = "Always" }
-            ZWrite Off
-            CGPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
-            #include "UnityCG.cginc"
-            sampler2D _MainTex;
-         
-            struct v2f
-            {
-            };
-            v2f vert (appdata_full v)
-            {
-            }
-                        
-            half4 frag( v2f i ) : COLOR
-            {
-            }
-            ENDCG          
-        }
-       
-        //FOURTH PASS - SIMPLE SHADER LAB FUNCTIONS
-        Pass
-        {          
-            Tags { "LightMode" = "Always" }
-            ZWrite Off
-            SetTexture [_MainTex]
-            {
-                 combine constant* texture
-            }
-        } 
-    }
-    Fallback "Diffuse
- 
 }
 ```
