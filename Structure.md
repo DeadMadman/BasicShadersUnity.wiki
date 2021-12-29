@@ -84,7 +84,7 @@ Shader "MultipassShader"
 }
 ```
 
-# Properties
+# Structures
 
 ##  Lambert and BlinnPhong
 
