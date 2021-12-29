@@ -1,6 +1,6 @@
 # Shader formats
 
-## Surface + Vertex
+## Surface Vertex
 ```HLSL
 Shader "SrufaceVertex"
 {
@@ -17,8 +17,7 @@ Shader "SrufaceVertex"
 
         void vert(inout appdata_full v) { }
 
-        void surf (Input IN, inout SurfaceOutput o)
-        { }
+        void surf (Input IN, inout SurfaceOutput o) { }
         ENDCG
     }
     FallBack "Diffuse"
