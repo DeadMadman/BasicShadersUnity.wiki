@@ -3,7 +3,34 @@
 ## Fragment Vertex
 In the Vertex Fragment shader, the vertex is used to project coordinates of the model to the screen.
 
-//add stuff here
+```HLSL
+Shader "Unlit"
+{
+    Properties { }
+    SubShader
+    {
+        Tags { "RenderType"="Opaque" }
+        LOD 100
+
+        Pass
+        {
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "UnityCG.cginc"
+
+            struct appdata { };
+
+            struct v2f { };
+
+            v2f vert (appdata v) { }
+
+            fixed4 frag (v2f i) : SV_Target { }
+            ENDCG
+        }
+    }
+}
+```
 
 ## Standard Surface
 
