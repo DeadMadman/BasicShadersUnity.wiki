@@ -21,7 +21,7 @@ half myRange;
 sampler2D myTex;
 samplerCUBE myCube;
 float myFloat;
-float4 myVector;
+float4 myVector; //can declare as float2 or float3 but that will not effect inspector view
 ```
 ## Variable sizes
 
