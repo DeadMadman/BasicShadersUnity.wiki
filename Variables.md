@@ -1,6 +1,7 @@
 
 ## Variables in code
 ```HLSL
+Property block which is exposed in inspector on the material
 Properties
 {
     myColor ("Color", Color) = (1,1,1,1)
@@ -12,6 +13,7 @@ Properties
 }
 ```
 Variables in CG. 
+
 **Names have to match from properties!**
 ```HLSL
 fixed4 myColor;
