@@ -1,0 +1,53 @@
+
+## Variables in code
+```HLSL
+Properties
+{
+    myColor ("Color", Color) = (1,1,1,1)
+    myRange ("Range", Range(0,5)) = 1
+    myTexture ("Texture", 2D)) = "white" {} //"bump" for normal maps
+    myCube ("Cubemap", CUBE)) = "" {} //used for skyboxes mainly
+    myFloat ("Float", Float) = 0.5
+    myVector ("Vector", Vector) = (0.5,1,1,1)
+}
+```
+Variables in CG. **Names have to match from properties!**
+```HLSL
+fixed4 myColor;
+half myRange;
+sampler2D myTex;
+samplerCUBE myCube;
+float myFloat;
+float4 myVector;
+```
+## Variable sizes
+
+`Float` A float is a full 32-bit precision value and is the slowest of the three 
+different types we see here. It also has its corresponding values of float2, float3, 
+and float4.
+
+`Half` The half variable type is a reduced 16-bit floating point value and is suitable to 
+store UV values and color values and is much faster than using a float value. It has its 
+corresponding values like the float type, which are half2, half3, and half4.
+
+`Fixed` A fixed value is the smallest in size of the three types, but can be used for 
+lighting calculations and colors and has the corresponding values of fixed2, 
+fixed3, and fixed4.
+
+## Vector acesss
+```HLSL
+float4 myVector;
+
+//single variable
+myVector.x;
+
+//multiple variables
+myVector.xy;
+myVector.xz;
+myVector.gb;
+
+//all varaibles
+myVector.xyzw;
+myVector.rgba;
+//cant be myVector.xgbw or similar
+```
