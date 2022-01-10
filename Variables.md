@@ -11,7 +11,8 @@ Properties
     myVector ("Vector", Vector) = (0.5,1,1,1)
 }
 ```
-Variables in CG. **Names have to match from properties!**
+Variables in CG. 
+**Names have to match from properties!**
 ```HLSL
 fixed4 myColor;
 half myRange;
