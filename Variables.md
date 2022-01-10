@@ -44,14 +44,18 @@ You can access color or vector with xyz or rgb it doesn't matter which you prefe
 float4 myVector;
 
 //single variable
-myVector.x;
+myVector.x = myVector.r;
+myVector.y = myVector.g;
+myVector.z = myVector.b;
+myVector.w = myVector.a;
+```
 
 //multiple variables
+```HLSL
 myVector.xy;
 myVector.xz;
 myVector.gb;
 
-//all varaibles
 myVector.xyzw;
 myVector.rgba;
 //cant be myVector.xgbw or similar
