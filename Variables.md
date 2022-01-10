@@ -1,4 +1,3 @@
-
 ## Variables in code
 Property block which is exposed in inspector on the material
 
@@ -13,7 +12,7 @@ Properties
     myVector ("Vector", Vector) = (0.5,1,1,1)
 }
 ```
-Variables in CG. 
+Variables in CG
 
 **Names have to match from properties!**
 ```HLSL
