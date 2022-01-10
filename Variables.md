@@ -9,7 +9,7 @@ Properties
     myTexture ("Texture", 2D)) = "white" {} //"bump" for normal maps
     myCube ("Cubemap", CUBE)) = "" {} //used for skyboxes mainly
     myFloat ("Float", Float) = 0.5
-    myVector ("Vector", Vector) = (0.5,1,1,1)
+    myVector ("Vector", Vector) = (0.5,1,1,1) //Can't be 2 or 3 values, require work around
 }
 ```
 Variables in CG
