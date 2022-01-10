@@ -1,7 +1,8 @@
 
 ## Variables in code
-```HLSL
 Property block which is exposed in inspector on the material
+
+```HLSL
 Properties
 {
     myColor ("Color", Color) = (1,1,1,1)
