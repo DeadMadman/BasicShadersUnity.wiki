@@ -34,7 +34,9 @@ corresponding values like the float type, which are half2, half3, and half4.
 lighting calculations and colors and has the corresponding values of fixed2, 
 fixed3, and fixed4.
 
-## Vector acesss
+## Vector access
+You can access color or vector with xyz or rgb it doesn't matter which you prefer
+
 ```HLSL
 float4 myVector;
 
