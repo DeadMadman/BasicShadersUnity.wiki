@@ -7,7 +7,27 @@ In the Vertex Fragment shader, the vertex is used to project coordinates of the 
 
 ## Standard Surface
 
-//add stuff here
+```HLSL
+Shader "StandardSurface"
+{
+    Properties { }
+    SubShader
+    {
+        Tags { "RenderType"="Opaque" }
+        LOD 200
+
+        CGPROGRAM
+        #pragma surface surf Standard fullforwardshadows
+        #pragma target 3.0
+
+        struct Input { };
+        
+        void surf (Input IN, inout SurfaceOutputStandard o) { }
+        ENDCG
+    }
+    FallBack "Diffuse"
+}
+```
 
 ## Surface Vertex
 Vertex function in Surface Shader is used to alter the geometry.
