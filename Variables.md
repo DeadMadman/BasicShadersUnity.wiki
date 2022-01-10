@@ -42,15 +42,13 @@ You can access color or vector with xyz or rgb it doesn't matter which you prefe
 
 ```HLSL
 float4 myVector;
-
-//single variable
 myVector.x = myVector.r;
 myVector.y = myVector.g;
 myVector.z = myVector.b;
 myVector.w = myVector.a;
 ```
 
-//multiple variables
+Multiple variables
 ```HLSL
 myVector.xy;
 myVector.xz;
