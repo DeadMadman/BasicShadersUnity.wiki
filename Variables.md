@@ -5,7 +5,7 @@ Property block which is exposed in inspector on the material
 Properties
 {
     myColor ("Color", Color) = (1,1,1,1)
-    myRange ("Range", Range(0,5)) = 1
+    myRange ("Range", Range(0,5)) = 1 //makes a slider
     myTexture ("Texture", 2D)) = "white" {} //"bump" for normal maps
     myCube ("Cubemap", CUBE)) = "" {} //used for skyboxes mainly
     myFloat ("Float", Float) = 0.5
@@ -17,7 +17,7 @@ Variables in CG
 **Names have to match from properties!**
 ```HLSL
 fixed4 myColor;
-half myRange;
+half myRange; //can be float or fixed too
 sampler2D myTex;
 samplerCUBE myCube;
 float myFloat;
