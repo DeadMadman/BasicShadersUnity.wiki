@@ -141,7 +141,7 @@ Shader "MultipassShader"
 }
 ```
 
-# Structures
+# Semantics
 
 ##  Lambert and BlinnPhong
 
