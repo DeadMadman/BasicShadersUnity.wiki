@@ -1,6 +1,7 @@
 # Shader formats
 
 ## Fragment Vertex
+In the Vertex Fragment shader, the vertex is used to project coordinates of the model to the screen.
 
 //add stuff here
 
@@ -9,6 +10,7 @@
 //add stuff here
 
 ## Surface Vertex
+Vertex function in Surface Shader is used to alter the geometry.
 ```HLSL
 Shader "SrufaceVertex"
 {
