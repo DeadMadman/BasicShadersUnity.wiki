@@ -17,11 +17,11 @@ Variables in CG
 **Names have to match from properties!**
 ```HLSL
 fixed4 myColor;
-half myRange; //can be float or fixed too
+half myRange;        //can be float or fixed too
 sampler2D myTex;
 samplerCUBE myCube;
 float myFloat;
-float4 myVector; //can declare as float2 or float3 but that will not effect inspector view
+float4 myVector;     //can declare as float2 or float3 but that will not effect inspector view
 ```
 ## Variable sizes
 
