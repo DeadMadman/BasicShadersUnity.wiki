@@ -5,9 +5,9 @@ Property block which is exposed in inspector on the material
 Properties
 {
     myColor ("Color", Color) = (1,1,1,1)
-    myRange ("Range", Range(0,5)) = 1 //makes a slider
-    myTexture ("Texture", 2D)) = "white" {} //"bump" for normal maps
-    myCube ("Cubemap", CUBE)) = "" {} //used for skyboxes mainly
+    myRange ("Range", Range(0,5)) = 1         //makes a slider
+    myTexture ("Texture", 2D)) = "white" {}   //"bump" for normal maps
+    myCube ("Cubemap", CUBE)) = "" {}         //used for skyboxes mainly
     myFloat ("Float", Float) = 0.5
     myVector ("Vector", Vector) = (0.5,1,1,1) //can't be 2 or 3 values, require work around with custom editors
 }
