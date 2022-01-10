@@ -53,6 +53,7 @@ Multiple variables
 myVector.xy;
 myVector.xz;
 myVector.gb;
+myVector.bgb;
 
 myVector.xyzw;
 myVector.rgba;
