@@ -1,3 +1,15 @@
+# Signed distance fields
+
+Fragment: 
+```HLSL
+float sdf = length(abs(i.uv) - 0.5);
+
+//Output colour
+float t = step(sdf, Size);
+fixed4 col = lerp(ColorA, ColorB, t);
+return col;
+```
+
 # Polar coordinates conversion 
 Vertex: 
 ```HLSL 
